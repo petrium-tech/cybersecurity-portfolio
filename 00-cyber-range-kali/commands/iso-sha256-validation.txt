@@ -1,0 +1,17 @@
+===============================================================================
+LAB-00-KALI: RAW EVIDENCE - INSTALLER ISO CRYPTOGRAPHIC INTEGRITY AUDIT
+Timestamp: 2026-10-31 14:31:51 -03
+Scope: SHA-256 Checksum Verification of Official Kali Linux 2026.2 Media
+===============================================================================
+
+[WSL2 (ZSH) -> INSTALLER MEDIA METADATA (ls -lh)]
+-rwxr-xr-x 1 lucas_drac0 lucas_drac0 4.5G Sep 12 00:04 00-cyber-range-kali/setup/kali-linux-2026.2-installer-amd64.iso
+
+[WSL2 (ZSH) -> LOCAL SHA-256 DIGEST CALCULATION (sha256sum)]
+6dbefacc95e3b556c19c48e8bae39b8b505e2d3a1aba0bfb7ab62b036c3d2ba3  00-cyber-range-kali/setup/kali-linux-2026.2-installer-amd64.iso
+
+[OFFICIAL OFFSEC RELEASE MANIFEST -> EXPECTED SHA-256 DIGEST]
+6dbefacc95e3b556c19c48e8bae39b8b505e2d3a1aba0bfb7ab62b036c3d2ba3  kali-linux-2026.2-installer-amd64.iso
+
+[AUDIT VERDICT]
+MATCH CONFIRMED (256-bit cryptographic digest identical to upstream release)
