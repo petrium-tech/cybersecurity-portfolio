@@ -1,8 +1,11 @@
-# Operating System & IDE Files
+# Operating System & Terminal Editor Files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 
 # Secrets, Keys & Credentials (CRITICAL)
 *.pem
@@ -13,6 +16,8 @@ Thumbs.db
 id_rsa
 id_ecdsa
 id_ed25519
+id_*
+!id_*.example
 .env
 .env.*
 !.env.example
@@ -38,7 +43,8 @@ secrets.json
 *.raw
 *.mem
 *.log
-!00-cyber-range/evidence/**/*.log
+!**/evidence/**/*.log
+!**/commands/**/*.log
 
 # Temporary / Build Files
 __pycache__/
