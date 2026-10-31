@@ -44,14 +44,16 @@ Permissions on administrative files are enforced to satisfy OpenSSH client verif
 
 ## 4. Socket Inspection and Attack Surface Verification
 
-Inspecting open listening sockets on srv-linux-base provides an audit baseline of active listening network interfaces:
+Inspecting open listening sockets on srv-linux-base (`commands/firewall-validation.txt`) provides an empirical audit baseline of active network listeners:
 
-| Protocol | Local Address | Port | Process | Access Policy |
+| Protocol | Local Address | Port | Process | Security & Exposure Assessment |
 | :--- | :--- | :--- | :--- | :--- |
-| TCP | 0.0.0.0 / [::] | 22 | sshd | Ed25519 public-key authentication configured |
-| UDP | None | N/A | None | No exposed UDP listeners |
+| TCP | `0.0.0.0` / `[::]` | 22 | `sshd` | Primary administrative listener; Ed25519 public-key authentication configured |
+| TCP | `127.0.0.1` / `[::1]` | 631 | `cupsd` | Bound strictly to loopback (`lo`); not reachable from external or Host-Only interfaces |
+| UDP | `0.0.0.0` | 68 | `dhclient` | Required on `enp0s3` (NAT) for dynamic lease renewal from VirtualBox DHCP |
+| UDP | `0.0.0.0` / `[::]` | 5353, ephem. | `avahi-daemon` | Residual mDNS responder from default installation; slated for purge/filtering in LAB-02/LAB-06 |
 
-This verified socket baseline confirms that no additional listening services were detected on the guest at the time of validation. Network reachability remains dependent on interface exposure, routing, and firewall policy.
+This verified socket baseline confirms that **TCP/22 (`sshd`) is the only externally reachable TCP service** on the guest at validation time, while residual UDP/loopback daemons (`avahi-daemon`, `cupsd`) are documented for targeted elimination during subsequent host hardening and firewall laboratories.
 
 ---
 
@@ -101,11 +103,13 @@ As permissões dos arquivos sensíveis seguem as exigências operacionais do dae
 
 ## 4. Auditoria de Sockets e Verificação de Exposição
 
-A auditoria de portas e sockets de escuta na máquina srv-linux-base estabelece a linha de base de serviços ativos:
+A auditoria de portas e sockets de escuta na máquina srv-linux-base (`commands/firewall-validation.txt`) estabelece a linha de base empírica de serviços ativos:
 
-| Protocolo | Endereço Local | Porta | Processo | Política de Acesso |
+| Protocolo | Endereço Local | Porta | Processo | Avaliação de Segurança e Exposição |
 | :--- | :--- | :--- | :--- | :--- |
-| TCP | 0.0.0.0 / [::] | 22 | sshd | Autenticação por chave pública Ed25519 configurada |
-| UDP | Nenhum | N/A | Nenhum | Sem listeners UDP abertos |
+| TCP | `0.0.0.0` / `[::]` | 22 | `sshd` | Listener administrativo primário; autenticação por chave pública Ed25519 configurada |
+| TCP | `127.0.0.1` / `[::1]` | 631 | `cupsd` | Restrito exclusivamente ao loopback (`lo`); inacessível pelas interfaces externas ou Host-Only |
+| UDP | `0.0.0.0` | 68 | `dhclient` | Necessário na `enp0s3` (NAT) para renovação de concessão DHCP junto ao VirtualBox |
+| UDP | `0.0.0.0` / `[::]` | 5353, efêm. | `avahi-daemon` | Serviço mDNS residual da instalação padrão; mapeado para remoção/filtragem nos LAB-02/LAB-06 |
 
-Essa linha de base de sockets confirma que nenhum serviço adicional em estado de escuta foi detectado no guest no momento da validação. A alcançabilidade pela rede permanece dependente da exposição das interfaces, do roteamento e das políticas de firewall.
+Essa linha de base auditada confirma que **TCP/22 (`sshd`) é o único serviço TCP alcançável externamente** no guest no momento da validação, enquanto os daemons residuais em loopback/UDP (`avahi-daemon`, `cupsd`) permanecem documentados para eliminação direcionada nos laboratórios subsequentes de firewall e hardening.
