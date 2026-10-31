@@ -9,7 +9,7 @@
 **Document Navigation:**
 
 * [English Version](#cybersecurity-engineering-laboratory-portfolio)
-* [Versao em Portugues - PT-BR](#portfolio-de-engenharia-e-laboratorios-de-ciberseguranca)
+* [Versão em Português - PT-BR](#portfólio-de-engenharia-e-laboratórios-de-cibersegurança)
 
 ---
 
@@ -22,7 +22,8 @@ This portfolio documents hands-on engineering implementations across systems adm
 
 | Laboratory ID | Project Module | Technical Scope | Primary Focus | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **LAB-00** | [00-cyber-range](00-cyber-range/) | Cyber Range Foundation | Virtualization, segmentation, secure SSH, baseline recovery | Completed |
+| **LAB-00** | [00-cyber-range](00-cyber-range/) | Cyber Range Base Foundation | Virtualization, Dual-NIC segmentation, secure SSH, baseline recovery | Completed |
+| **LAB-00-KALI** | [00-cyber-range-kali](00-cyber-range-kali/) | Cyber Range Offensive & Sensor Node | Kali Linux provisioning, shared Host-Only segment, SSH hardening | In Progress |
 | **LAB-01** | `01-network-traffic-analysis` | Network Traffic Analysis | tcpdump, Wireshark, ARP, TCP, DNS, protocol analysis | Next |
 | **LAB-02** | `02-host-network-firewalls` | Network & Host Firewalls | nftables, UFW, stateful filtering, ingress/egress control | Planned |
 | **LAB-03** | `03-soc-telemetry-monitoring` | Security Telemetry & Monitoring | journald, rsyslog, auditd, centralized logging | Planned |
@@ -103,6 +104,12 @@ cybersecurity-portfolio/
 |   |-- evidence/
 |   |-- reports/
 |   `-- README.md
+|-- 00-cyber-range-kali/
+|   |-- commands/
+|   |-- docs/
+|   |-- evidence/
+|   |-- reports/
+|   `-- README.md
 |-- 01-network-traffic-analysis/
 |-- 02-host-network-firewalls/
 |-- 03-soc-telemetry-monitoring/
@@ -153,7 +160,8 @@ Este portfólio documenta implementações práticas de engenharia em administra
 
 | ID do Laboratório | Módulo do Projeto | Escopo Técnico | Foco Primário | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **LAB-00** | [00-cyber-range](00-cyber-range/) | Fundação do Cyber Range | Virtualização, segmentação, SSH seguro, recuperação de baseline | Concluído |
+| **LAB-00** | [00-cyber-range](00-cyber-range/) | Fundação Base do Cyber Range | Virtualização, segmentação Dual-NIC, SSH seguro, recuperação de baseline | Concluído |
+| **LAB-00-KALI** | [00-cyber-range-kali](00-cyber-range-kali/) | Nó Ofensivo e Sensor do Cyber Range | Provisionamento Kali Linux, segmento Host-Only compartilhado, SSH seguro | Em Andamento |
 | **LAB-01** | `01-network-traffic-analysis` | Análise de Tráfego de Rede | tcpdump, Wireshark, ARP, TCP, DNS, análise de protocolos | Próximo |
 | **LAB-02** | `02-host-network-firewalls` | Firewalls de Rede e Host | nftables, UFW, filtragem stateful, controle de entrada/saída | Planejado |
 | **LAB-03** | `03-soc-telemetry-monitoring` | Telemetria de Segurança e Monitoramento | journald, rsyslog, auditd, gerenciamento centralizado de logs | Planejado |
@@ -229,6 +237,12 @@ Cada projeto deste repositório adota um padrão de documentação estruturado e
 ```text
 cybersecurity-portfolio/
 |-- 00-cyber-range/
+|   |-- commands/
+|   |-- docs/
+|   |-- evidence/
+|   |-- reports/
+|   `-- README.md
+|-- 00-cyber-range-kali/
 |   |-- commands/
 |   |-- docs/
 |   |-- evidence/
