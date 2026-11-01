@@ -1,0 +1,47 @@
+===============================================================================
+LAB-00-KALI: RAW EVIDENCE - SSH CONFIGURATION, CRYPTO KEYS & DAEMON STATE
+Timestamp: 2026-11-01 12:39:21 -03
+Scope: Ed25519 Asymmetric Authentication, Unix File Permissions,
+       and L4 Listening State
+===============================================================================
+
+[WSL2 -> SSH CLIENT CONFIGURATION (~/.ssh/config)]
+Host srv-linux-base
+    HostName 192.168.56.10
+    User lucas_dr4co
+    IdentityFile ~/.ssh/id_cyberrange
+    Port 22
+    IdentitiesOnly yes
+
+Host kali-cyberrange
+    HostName 192.168.56.20
+    User lucas_dr4co
+    IdentityFile ~/.ssh/id_cyberrange
+    Port 22
+    IdentitiesOnly yes
+
+[WSL2 -> SSH PUBLIC KEY TYPE AND FINGERPRINT]
+256 SHA256:2HaNR35VenNJq1SDb7WS792bukZeNmiOxMLwD1axaQk admin-range@wsl (ED25519)
+
+[VM (kali-cyberrange) -> AUTHORIZED SSH KEY FINGERPRINTS]
+256 SHA256:2HaNR35VenNJq1SDb7WS792bukZeNmiOxMLwD1axaQk admin-range@wsl (ED25519)
+
+[VM (kali-cyberrange) -> SYSTEMD SSH SERVICE STATUS & AUTH TELEMETRY]
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: disabled)
+     Active: active (running) since Sun 2026-11-01 11:37:53 -03; 1h 0min ago
+ Invocation: b8ab14eb810547a192d8af3e85472697
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 5567 ExecStartPre=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+   Main PID: 5569 (sshd)
+      Tasks: 1 (limit: 4617)
+     Memory: 6.3M (peak: 24.5M)
+        CPU: 2.273s
+     CGroup: /system.slice/ssh.service
+             └─5569 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+nov 01 12:35:43 kali-cyberrange sshd-session[5854]: Accepted publickey for lucas_dr4co from 192.168.56.1 port 61426 ssh2: ED25519 SHA256:2HaNR35VenNJq1SDb7WS792bukZeNmiOxMLwD1axaQk
+nov 01 12:35:43 kali-cyberrange sshd-session[5854]: pam_unix(sshd:session): session opened for user lucas_dr4co(uid=1000) by lucas_dr4co(uid=0)
+nov 01 12:38:51 kali-cyberrange sshd-session[5904]: Accepted publickey for lucas_dr4co from 192.168.56.1 port 61456 ssh2: ED25519 SHA256:2HaNR35VenNJq1SDb7WS792bukZeNmiOxMLwD1axaQk
+nov 01 12:38:51 kali-cyberrange sshd-session[5904]: pam_unix(sshd:session): session opened for user lucas_dr4co(uid=1000) by lucas_dr4co(uid=0)

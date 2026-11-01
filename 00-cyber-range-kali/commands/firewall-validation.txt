@@ -1,0 +1,25 @@
+===============================================================================
+LAB-00-KALI: RAW EVIDENCE - LISTENING SOCKETS & MEMORY FOOTPRINT AUDIT
+Timestamp: 2026-11-01 13:05:21 -03
+Scope: Layer 4 TCP/UDP Listening Surface (ss -tulpn) and Headless RAM Telemetry
+===============================================================================
+
+[VM (kali-cyberrange) -> COMPREHENSIVE LISTENING SOCKET AUDIT (sudo ss -tulpn)]
+Netid       State         Recv-Q        Send-Q               Local Address:Port               Peer Address:Port       Process
+tcp         LISTEN        0             128                        0.0.0.0:22                      0.0.0.0:*           users:(("sshd",pid=5569,fd=6))
+tcp         LISTEN        0             128                           [::]:22                         [::]:*           users:(("sshd",pid=5569,fd=7))
+
+[VM (kali-cyberrange) -> MEMORY CONSUMPTION BEFORE HEADLESS TARGET (graphical.target)]
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           3917         957        1827           6        1357        2960
+Swap:           3168           0        3168
+
+[VM (kali-cyberrange) -> PERSISTENT HEADLESS TARGET & POST-REBOOT TELEMETRY]
+Created symlink '/etc/systemd/system/default.target' → '/usr/lib/systemd/system/multi-user.target'.
+Target: multi-user.target
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:           3917         358        3536           0         226        3559
+Swap:           3168           0        3168
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             10.0.2.15/24 fd17:625c:f037:2:8432:9a17:7742:2bf4/64 fe80::2b2d:99ef:a448:5e00/64
+eth1             UP             192.168.56.20/24 fe80::a00:27ff:fe82:aba5/64
