@@ -98,6 +98,9 @@
 |   |-- storage-layout.md
 |   `-- troubleshooting.md
 |-- evidence/
+|   |-- 01-vm-cli-provisioning.png
+|   |-- 02-inter-vm-l2-connectivity.png
+|   `-- 03-golden-snapshot-kali.png
 |-- reports/
 |   `-- LAB-00-KALI-EVIDENCE-MATRIX.md
 |-- setup/
