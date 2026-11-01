@@ -1,0 +1,18 @@
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# Loopback interface
+auto lo
+iface lo inet loopback
+
+# Interface 1: NAT (Controlled Outbound Internet Transit)
+auto eth0
+iface eth0 inet dhcp
+
+# Interface 2: Host-Only (Isolated Cyber Range Segment)
+auto eth1
+iface eth1 inet static
+    address 192.168.56.20
+    netmask 255.255.255.0
