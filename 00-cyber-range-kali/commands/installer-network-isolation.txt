@@ -1,0 +1,14 @@
+===============================================================================
+LAB-00-KALI: RAW EVIDENCE - PRE-INSTALLATION DUAL-NIC LINK ISOLATION
+Timestamp: 2026-10-31 22:33:23 -03
+Scope: Optical ISO Attachment and Layer 1 Virtual Link Control During Install
+===============================================================================
+
+[WSL2 (ZSH) -> STORAGE & DUAL-NIC HYPERVISOR CONFIGURATION (VBoxManage showvminfo)]
+#0: 'SATA Controller', Type: IntelAhci, Instance: 0, Ports: 2 (max 30), Bootable
+NIC 1:                       MAC: 0800272BBD7F, Attachment: NAT, Cable connected: on, Trace: off (file: none), Type: 82540EM, Reported speed: 0 Mbps, Boot priority: 0, Promisc Policy: deny, Bandwidth group: none
+NIC 2:                       MAC: 08002782ABA5, Attachment: Host-only Interface 'VirtualBox Host-Only Ethernet Adapter', Cable connected: off, Trace: off (file: none), Type: 82540EM, Reported speed: 0 Mbps, Boot priority: 0, Promisc Policy: deny, Bandwidth group: none
+
+[ENGINEERING RATIONALE]
+- NIC 1 (eth0 / MAC 08:00:27:2b:bd:7f): NAT link active (Cable connected: on) for automated DHCP lease acquisition during Debian/Kali installer execution.
+- NIC 2 (eth1 / MAC 08:00:27:82:ab:a5): Attached to 'VirtualBox Host-Only Ethernet Adapter' with virtual link state down (Cable connected: off) during OS installation to prevent installer interface selection ambiguity, while preserving deterministic PCI slot enumeration.
