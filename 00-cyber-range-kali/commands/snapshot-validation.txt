@@ -1,0 +1,30 @@
+===============================================================================
+LAB-00-KALI: RAW EVIDENCE - HYPERVISOR SNAPSHOT & VM STATE INTEGRITY
+Timestamp: 2026-11-01 17:00:43 -03
+Scope: Cold Baseline Snapshot Registration, DVD Ejection, and Recovery State
+===============================================================================
+
+[WSL2 (ZSH) -> OPTICAL DRIVE EJECTION PRIOR TO SNAPSHOT]
+vbox storageattach "kali-cyberrange" --storagectl "SATA Controller" --port 1 --device 0 --type dvddrive --medium emptydrive
+
+[WSL2 (ZSH) -> COLD GOLDEN SNAPSHOT EXECUTION & REGISTRATION]
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+Snapshot taken. UUID: ce660ff4-f33a-4912-ab4c-1f6aaeafa551
+
+[HOST -> VIRTUALBOX SNAPSHOT LISTING (vbox snapshot "kali-cyberrange" list --details)]
+   Name: GOLDEN_IMAGE_KALI_BASE (UUID: ce660ff4-f33a-4912-ab4c-1f6aaeafa551) *
+   Description: Kali 2026.2 headless Dual-NIC SSH
+
+[HOST -> VM HARDWARE & NETWORK CONFIGURATION BASELINE]
+Name:                        kali-cyberrange
+Guest OS:                    Debian (64-bit)
+Memory size:                 4096MB
+Number of CPUs:              2
+VRAM size:                   128MB
+Graphics Controller:         vmsvga
+RTC:                         UTC
+#0: 'SATA Controller', Type: IntelAhci, Instance: 0, Ports: 2 (max 30), Bootable
+  Port 0, Unit 0:            C:\Users\luuca\VirtualBox VMs\kali-cyberrange\kali-cyberrange.vdi (60 GB)
+  Port 1, Unit 0:            Empty (Optical ISO cleanly detached)
+NIC 1:                       MAC: 0800272BBD7F, Attachment: NAT, Cable connected: on, Type: 82540EM
+NIC 2:                       MAC: 08002782ABA5, Attachment: Host-only Interface 'VirtualBox Host-Only Ethernet Adapter', Cable connected: on, Type: 82540EM
