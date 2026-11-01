@@ -1,0 +1,22 @@
+===============================================================================
+LAB-00-KALI: RAW EVIDENCE - VIRTUAL MACHINE HARDWARE & STORAGE BASELINE
+Timestamp: 2026-10-31 15:05:46 -03
+Scope: Hypervisor VM Registration, Compute Allocation, and Native VDI Storage
+===============================================================================
+
+[WSL2 (ZSH) -> VM COMPUTE & CONTROLLER VERIFICATION (VBoxManage showvminfo)]
+Name:                        kali-cyberrange
+Guest OS:                    Debian (64-bit)
+Memory size:                 4096MB
+Number of CPUs:              2
+VRAM size:                   128MB
+Graphics Controller:         vmsvga
+RTC:                         UTC
+#0: 'SATA Controller', Type: IntelAhci, Instance: 0, Ports: 2 (max 30), Bootable
+
+[HOST -> NATIVE WINDOWS STORAGE ALLOCATION (VDI Medium Specification)]
+Location:                    C:\Users\luuca\VirtualBox VMs\kali-cyberrange\kali-cyberrange.vdi
+Storage format:              VDI
+Format variant:              dynamic default (Standard)
+Capacity:                    61440 MBytes (60 GB)
+Attached to:                 kali-cyberrange (SATA Controller, Port 0, Device 0)
