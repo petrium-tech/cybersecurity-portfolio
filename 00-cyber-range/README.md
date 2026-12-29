@@ -61,7 +61,7 @@ LAB-00 establishes the isolated virtualization foundation and secure administrat
 
 | Domain | Control Implemented | Verification & Evidence |
 | :--- | :--- | :--- |
-| Attack Surface | Headless transformation; GNOME display stack purged; systemd default target set to multi-user.target. | Idle RAM below 180 MB; listening socket audit (ss -tulpn) confirms that TCP/22 is the only network service listening at validation time. |
+| Attack Surface | Headless transformation; GNOME display stack purged; systemd default target set to multi-user.target. | Idle RAM below 180 MB; listening socket audit (`ss -tulpn`) confirms TCP/22 (`sshd`) is the only externally reachable TCP service, while residual `cupsd` (loopback) and UDP daemons (`dhclient`, `avahi-daemon`) are documented for LAB-02/LAB-06. |
 | Network Segmentation | Dual-NIC separation: NAT for external transit updates; Host-Only for isolated management (192.168.56.0/24). | Single default route via enp0s3; direct Layer 2 reachability and ARP resolution on enp0s8. |
 | Access Security | Asymmetric Ed25519 EdDSA key authentication; POSIX 600/644 file permission enforcement. | Matching public-key fingerprints confirm correspondence between client and server; IdentitiesOnly active in SSH config. |
 | Operational Resilience | Registration of a known-good recovery baseline using the GOLDEN_IMAGE_BASE_CLI snapshot. | Snapshot tree verification via VBoxManage CLI; validated rollback capability. |
@@ -71,13 +71,13 @@ LAB-00 establishes the isolated virtualization foundation and secure administrat
 ## 4. Technical Documentation Pipeline
 The complete engineering lifecycle is documented across modular artifacts:
 
-* Master Technical Report: docs/LAB-00-RELATORIO-TECNICO.md (Comprehensive executive summary, technical specifications, and end-to-end laboratory identification).
-* Network Configuration Baseline: docs/configuracao-rede.md (Layer 2 / Layer 3 interface specifications, routing tables, and WSL2 transit policies).
-* Infrastructure Architecture: docs/arquitetura.md (Trust boundaries, hypervisor switch isolation models, and component matrix).
-* Hardening Baseline: docs/hardening.md (Package elimination, SSH authentication hardening, filesystem permissions, and listening socket posture).
-* Troubleshooting & RCA: docs/troubleshooting.md (Incident analysis: graphical environment display instability, networking.service syntax failure, WSL2 route isolation).
-* Engineering Lessons Learned: docs/lessons-learned.md (Retrospective insights on headless administration, routing hygiene, and virtualization boundaries).
-* Evidence Verification Matrix: reports/LAB-00-EVIDENCE-MATRIX.md (Direct correlation between raw telemetry logs, visual screenshots, and verified competencies).
+* **Master Technical Report:** [`docs/LAB-00-RELATORIO-TECNICO.md`](docs/LAB-00-RELATORIO-TECNICO.md) (Comprehensive executive summary, technical specifications, and end-to-end laboratory identification).
+* **Network Configuration Baseline:** [`docs/configuracao-rede.md`](docs/configuracao-rede.md) (Layer 2 / Layer 3 interface specifications, routing tables, and WSL2 transit policies).
+* **Infrastructure Architecture:** [`docs/arquitetura.md`](docs/arquitetura.md) (Trust boundaries, hypervisor switch isolation models, and component matrix).
+* **Hardening Baseline:** [`docs/hardening.md`](docs/hardening.md) (Package elimination, SSH authentication hardening, filesystem permissions, and listening socket posture).
+* **Troubleshooting & RCA:** [`docs/troubleshooting.md`](docs/troubleshooting.md) (Incident analysis: graphical environment display instability, networking.service syntax failure, WSL2 route isolation).
+* **Engineering Lessons Learned:** [`docs/lessons-learned.md`](docs/lessons-learned.md) (Retrospective insights on headless administration, routing hygiene, and virtualization boundaries).
+* **Evidence Verification Matrix:** [`reports/LAB-00-EVIDENCE-MATRIX.md`](reports/LAB-00-EVIDENCE-MATRIX.md) (Direct correlation between raw telemetry logs, visual screenshots, and verified competencies).
 
 ---
 
@@ -108,7 +108,7 @@ The complete engineering lifecycle is documented across modular artifacts:
 ---
 
 ## 6. Next Engineering Phase
-With the computing foundation and recovery snapshot finalized, the portfolio advances to LAB-01: Network Traffic Analysis & Protocol Dissection, focusing on packet capture with tcpdump, Wireshark analysis, ARP behavior, and TCP three-way handshake dissection.
+With the Debian 12 computing foundation and recovery snapshot finalized, the Cyber Range expands in [`LAB-00-KALI`](../00-cyber-range-kali/) (Completed) to integrate the offensive/sensor node (`kali-cyberrange`), advancing the Dual-Node environment to `LAB-01: Network Traffic Analysis & Protocol Dissection` (`tcpdump`, Wireshark, ARP behavior, and TCP three-way handshake dissection).
 
 ---
 
@@ -167,7 +167,7 @@ O LAB-00 estabelece a infraestrutura de virtualização isolada e a linha de bas
 
 | Domínio | Controle Implementado | Verificação e Evidência |
 | :--- | :--- | :--- |
-| Superfície de Ataque | Conversão headless; pilha gráfica do GNOME purgada; alvo padrão do systemd definido para multi-user.target. | Memória RAM ociosa inferior a 180 MB; auditoria de sockets (ss -tulpn) confirma que TCP/22 é o único serviço em escuta na validação. |
+| Superfície de Ataque | Conversão headless; pilha gráfica do GNOME purgada; alvo padrão do systemd definido para multi-user.target. | Memória RAM ociosa inferior a 180 MB; auditoria de sockets (`ss -tulpn`) confirma que TCP/22 (`sshd`) é o único serviço TCP alcançável externamente, com `cupsd` (loopback) e daemons UDP (`dhclient`, `avahi-daemon`) documentados para os LAB-02/LAB-06. |
 | Segmentação de Rede | Segregação Dual-NIC: NAT para saídas de atualização; Host-Only para gerência isolada (192.168.56.0/24). | Rota padrão única via enp0s3; alcançabilidade direta em Camada 2 e resolução ARP na interface enp0s8. |
 | Segurança de Acesso | Autenticação assimétrica Ed25519 EdDSA; permissões de arquivo estritas em padrão POSIX 600/644. | Fingerprints correspondentes validam conformidade cliente-servidor; diretiva IdentitiesOnly ativa no SSH. |
 | Resiliência Operacional | Registro de linha de base funcional de recuperação através do snapshot GOLDEN_IMAGE_BASE_CLI. | Verificação da árvore de snapshots via interface de linha de comando do VBoxManage; capacidade de rollback validada. |
@@ -177,13 +177,13 @@ O LAB-00 estabelece a infraestrutura de virtualização isolada e a linha de bas
 ## 4. Esteira de Documentação Técnica
 O ciclo completo de engenharia está documentado em artefatos modulares:
 
-* Relatório Técnico Mestre: docs/LAB-00-RELATORIO-TECNICO.md (Sumário executivo detalhado, especificações técnicas e identificação completa do laboratório).
-* Linha de Base de Rede: docs/configuracao-rede.md (Especificações de interfaces Camada 2 e 3, tabelas de roteamento e políticas de trânsito WSL2).
-* Arquitetura de Infraestrutura: docs/arquitetura.md (Fronteiras de confiança, modelos de isolamento por switches virtuais e matriz de componentes).
-* Linha de Base de Hardening: docs/hardening.md (Remoção de pacotes, mitigação de vulnerabilidades no SSH, permissões POSIX e auditoria de sockets).
-* Troubleshooting e RCA: docs/troubleshooting.md (Análise de incidentes: instabilidade no display gráfico, erro de sintaxe no networking.service e isolamento WSL2).
-* Lições Aprendidas de Engenharia: docs/lessons-learned.md (Retrospectiva técnica sobre administração headless, higiene de rotas e limites de virtualização).
-* Matriz de Verificação de Evidências: reports/LAB-00-EVIDENCE-MATRIX.md (Correlação direta entre logs brutos, capturas visuais e competências validadas).
+* **Relatório Técnico Mestre:** [`docs/LAB-00-RELATORIO-TECNICO.md`](docs/LAB-00-RELATORIO-TECNICO.md) (Sumário executivo detalhado, especificações técnicas e identificação completa do laboratório).
+* **Linha de Base de Rede:** [`docs/configuracao-rede.md`](docs/configuracao-rede.md) (Especificações de interfaces Camada 2 e 3, tabelas de roteamento e políticas de trânsito WSL2).
+* **Arquitetura de Infraestrutura:** [`docs/arquitetura.md`](docs/arquitetura.md) (Fronteiras de confiança, modelos de isolamento por switches virtuais e matriz de componentes).
+* **Linha de Base de Hardening:** [`docs/hardening.md`](docs/hardening.md) (Remoção de pacotes, mitigação de vulnerabilidades no SSH, permissões POSIX e auditoria de sockets).
+* **Troubleshooting e RCA:** [`docs/troubleshooting.md`](docs/troubleshooting.md) (Análise de incidentes: instabilidade no display gráfico, erro de sintaxe no networking.service e isolamento WSL2).
+* **Lições Aprendidas de Engenharia:** [`docs/lessons-learned.md`](docs/lessons-learned.md) (Retrospectiva técnica sobre administração headless, higiene de rotas e limites de virtualização).
+* **Matriz de Verificação de Evidências:** [`reports/LAB-00-EVIDENCE-MATRIX.md`](reports/LAB-00-EVIDENCE-MATRIX.md) (Correlação direta entre logs brutos, capturas visuais e competências validadas).
 
 ---
 
@@ -214,4 +214,4 @@ O ciclo completo de engenharia está documentado em artefatos modulares:
 ---
 
 ## 6. Próxima Fase de Engenharia
-Com a fundação computacional concluída e o snapshot de recuperação estabelecido, o portfólio avança para o LAB-01: Análise de Tráfego de Rede e Dissecação de Protocolos, abordando captura de pacotes com tcpdump, análise em Wireshark, comportamento de ARP e dissecação do handshake TCP de 3 vias.
+Com a fundação computacional em Debian 12 concluída e o snapshot de recuperação estabelecido, o Cyber Range se expande no [`LAB-00-KALI`](../00-cyber-range-kali/) (Concluído) integrando o nó ofensivo/sensor (`kali-cyberrange`), avançando o ambiente Dual-Node para o `LAB-01: Análise de Tráfego de Rede e Dissecação de Protocolos` (`tcpdump`, Wireshark, comportamento ARP e handshake TCP de 3 vias).

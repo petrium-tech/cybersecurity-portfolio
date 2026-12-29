@@ -26,10 +26,10 @@ This matrix establishes the correlation between executed commands, observed tech
 
 | Telemetry Source | Associated Raw Log | Corroborating Observation | Security Relevance |
 | :--- | :--- | :--- | :--- |
-| **Network Interfaces** | `commands/network-baseline.txt` | `ip -brief address`, `ip route`, and `/etc/network/interfaces` confirm the intended interface addressing and routing configuration | Confirms non-conflicting default gateway topology |
-| **SSH Daemon State** | `commands/ssh-validation.txt` | Port 22 listening on TCP; matching public-key fingerprints confirm correspondence between the client and authorized key material | Confirms intentional pairing between client and server credentials |
-| **Listening Sockets** | `commands/firewall-validation.txt` | Clean socket table; confirms the absence of additional network listening services at validation time | Demonstrates minimal exposure of listening ports on the guest |
-| **Hypervisor State** | `commands/snapshot-validation.txt` | Virtual hardware inventory matching dual-NIC profile and resource constraints | Documents exact baseline configuration prior to destructive testing |
+| **Network Interfaces** | [`commands/network-baseline.txt`](../commands/network-baseline.txt) | `ip -brief address`, `ip route`, and `/etc/network/interfaces` confirm the intended interface addressing and routing configuration | Confirms non-conflicting default gateway topology |
+| **SSH Daemon State** | [`commands/ssh-validation.txt`](../commands/ssh-validation.txt) | Port 22 listening on TCP; matching public-key fingerprints confirm correspondence between the client and authorized key material | Confirms intentional pairing between client and server credentials |
+| **Listening Sockets** | [`commands/firewall-validation.txt`](../commands/firewall-validation.txt) | Confirms TCP/22 (`sshd`) as the only externally reachable TCP service; residual `cupsd` (loopback 631) and UDP daemons (`dhclient` 68, `avahi-daemon` 5353) are explicitly cataloged for LAB-02/LAB-06 | Provides an accurate empirical socket baseline aligned with raw telemetry |
+| **Hypervisor State** | [`commands/snapshot-validation.txt`](../commands/snapshot-validation.txt) | Virtual hardware inventory matching dual-NIC profile and resource constraints | Documents exact baseline configuration prior to destructive testing |
 
 ---
 
@@ -72,10 +72,10 @@ Esta matriz formaliza a correlação entre os comandos executados, a telemetria 
 
 | Fonte de Telemetria | Log Bruto Associado | Observação Corroborativa | Relevância para Segurança |
 | :--- | :--- | :--- | :--- |
-| **Interfaces de Rede** | `commands/network-baseline.txt` | `ip -brief address`, `ip route` e `/etc/network/interfaces` confirmam o endereçamento e a configuração de roteamento previstos para as interfaces | Garante topologia sem rotas padrão concorrentes |
-| **Estado do Daemon SSH** | `commands/ssh-validation.txt` | Porta 22 em escuta TCP; fingerprints correspondentes confirmam a correspondência entre a chave do cliente e o material de chave autorizado | Confirma o emparelhamento intencional entre credenciais de cliente e servidor |
-| **Sockets em Escuta** | `commands/firewall-validation.txt` | Tabela de sockets limpa; confirma a ausência de serviços adicionais em estado de escuta na rede no momento da validação | Demonstra exposição mínima de portas em estado de escuta no guest |
-| **Estado do Hypervisor** | `commands/snapshot-validation.txt` | Inventário de hardware virtual consistente com o perfil Dual-NIC e restrições de recursos | Documenta os parâmetros exatos da baseline antes de testes destrutivos |
+| **Interfaces de Rede** | [`commands/network-baseline.txt`](../commands/network-baseline.txt) | `ip -brief address`, `ip route` e `/etc/network/interfaces` confirmam o endereçamento e a configuração de roteamento previstos para as interfaces | Garante topologia sem rotas padrão concorrentes |
+| **Estado do Daemon SSH** | [`commands/ssh-validation.txt`](../commands/ssh-validation.txt) | Porta 22 em escuta TCP; fingerprints correspondentes confirmam a correspondência entre a chave do cliente e o material de chave autorizado | Confirma o emparelhamento intencional entre credenciais de cliente e servidor |
+| **Sockets em Escuta** | [`commands/firewall-validation.txt`](../commands/firewall-validation.txt) | Confirma TCP/22 (`sshd`) como o único serviço TCP alcançável externamente; `cupsd` (loopback 631) e daemons UDP (`dhclient` 68, `avahi-daemon` 5353) permanecem catalogados para os LAB-02/LAB-06 | Estabelece linha de base empírica fiel à telemetria bruta |
+| **Estado do Hypervisor** | [`commands/snapshot-validation.txt`](../commands/snapshot-validation.txt) | Inventário de hardware virtual consistente com o perfil Dual-NIC e restrições de recursos | Documenta os parâmetros exatos da baseline antes de testes destrutivos |
 
 ---
 
